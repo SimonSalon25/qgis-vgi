@@ -36,6 +36,7 @@ _GEOM_POLY = _pick(lambda: Qgis.GeometryType.Polygon, lambda: QgsWkbTypes.Polygo
 _GEOM_LINE = _pick(lambda: Qgis.GeometryType.Line, lambda: QgsWkbTypes.LineGeometry)
 _MAP_UNITS = _pick(lambda: Qgis.RenderUnit.MapUnits, lambda: QgsUnitTypes.RenderMapUnits)
 _OVER_POINT = _pick(lambda: Qgis.LabelPlacement.OverPoint, lambda: QgsPalLayerSettings.OverPoint)
+_OVERLAP = Qgis.LabelOverlapHandling.AllowOverlapIfRequired  # QGIS >= 3.26
 _P_SIZE = _pick(lambda: QgsPalLayerSettings.Property.Size, lambda: QgsPalLayerSettings.Size)
 _P_ROT = _pick(lambda: QgsPalLayerSettings.Property.LabelRotation, lambda: QgsPalLayerSettings.LabelRotation)
 _P_QUAD = _pick(lambda: QgsPalLayerSettings.Property.OffsetQuad, lambda: QgsPalLayerSettings.OffsetQuad)
@@ -66,6 +67,11 @@ def _text_labels(layer):
     pal = QgsPalLayerSettings()
     pal.fieldName = "text"
     pal.placement = _OVER_POINT
+    # every VGI text is drawn (as in KOKEŠ); without this the label engine drops texts that collide,
+    # in the map and in the DXF (634 of 7,029 texts in territory 809519)
+    placement = pal.placementSettings()
+    placement.setOverlapHandling(_OVERLAP)
+    pal.setPlacementSettings(placement)
     fmt = QgsTextFormat()
     fmt.setSizeUnit(_MAP_UNITS)
     fmt.setSize(1.5)

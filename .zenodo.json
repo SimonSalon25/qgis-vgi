@@ -1,0 +1,63 @@
+{
+  "title": "Slovak Cadastre VGI Converter: a QGIS plugin converting Slovak cadastral VGI files to vector formats",
+  "upload_type": "software",
+  "description": "<p><b>Problem.</b> Cadastral maps in Slovakia are delivered as VGI files, the exchange format of the KOKEŠ system (KN: parcels of register C, UO: parcels of register E, BJ: soil units BPEJ). QGIS and GDAL have no VGI driver.</p><p><b>State as of 30 November 2026.</b> The QGIS plugin Vgi2Shp converts VGI to ESRI Shapefile only. Real exports of 2025-2026 contain properties a converter has to handle: texts in cp852 and attributes in cp1250 in one file, valid UTF-8 files with double-encoded texts, attribute values with spaces, self-touching parcel boundaries, leaders and symbols of parcel numbers inside parcel objects, zero-area objects and file names that differ between exports.</p><p><b>Solution.</b> A pure-Python QGIS plugin (Processing provider) that builds parcels as polygons with holes and parts, keeps lines, symbols, texts and numbered boundary points, checks every area with GEOS, writes a report, and exports to every vector format GDAL can write (several at once; DXF with VGI layers and TEXT entities). Checked on the complete export of one cadastral territory: the C parcels of both map qualities, the E parcels and the BPEJ units all add up to 2,561.16 ha without overlaps, with no invalid C or E parcel.</p><p><b>Aim.</b> Open, reproducible work with Slovak cadastral maps in open software.</p>",
+  "creators": [
+    {
+      "name": "Saloň, Šimon",
+      "affiliation": "Department of Forest Resource Planning and Informatics, Faculty of Forestry, Technical University in Zvolen",
+      "orcid": "0009-0009-8273-8159"
+    },
+    {
+      "name": "Minich, Tomáš"
+    },
+    {
+      "name": "Koreň, Milan",
+      "affiliation": "Department of Forest Resource Planning and Informatics, Faculty of Forestry, Technical University in Zvolen",
+      "orcid": "0000-0002-2956-944X"
+    },
+    {
+      "name": "Chudý, František",
+      "affiliation": "Department of Forest Resource Planning and Informatics, Faculty of Forestry, Technical University in Zvolen"
+    },
+    {
+      "name": "Tomaštík, Julián",
+      "affiliation": "Department of Forest Resource Planning and Informatics, Faculty of Forestry, Technical University in Zvolen",
+      "orcid": "0000-0001-6691-8357"
+    },
+    {
+      "name": "Kardoš, Miroslav",
+      "affiliation": "Department of Forest Resource Planning and Informatics, Faculty of Forestry, Technical University in Zvolen",
+      "orcid": "0000-0002-9458-5040"
+    },
+    {
+      "name": "Bene, Kristián",
+      "affiliation": "Department of Forest Resource Planning and Informatics, Faculty of Forestry, Technical University in Zvolen",
+      "orcid": "0009-0000-0443-527X"
+    },
+    {
+      "name": "Tunák, Daniel",
+      "affiliation": "Department of Forest Resource Planning and Informatics, Faculty of Forestry, Technical University in Zvolen"
+    },
+    {
+      "name": "Čurila, Daniel",
+      "affiliation": "Department of Forest Resource Planning and Informatics, Faculty of Forestry, Technical University in Zvolen"
+    }
+  ],
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "VGI",
+    "KOKEŠ",
+    "cadastre",
+    "Slovakia",
+    "QGIS",
+    "GDAL",
+    "S-JTSK",
+    "parcel",
+    "conversion"
+  ],
+  "notes": "Developed with a generative AI assistant (Claude, Anthropic) under the direction of the authors; see AI_DISCLOSURE.md. The original VGI reader is by Tomáš Minich (plugin KN Vyrovnanie 0.6.0).",
+  "language": "eng",
+  "access_right": "open",
+  "version": "0.1.0"
+}

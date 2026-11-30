@@ -54,3 +54,7 @@ assistant that the checks caught; they are kept as material for the paper on AI-
     interface and field names, Slovak user guide in `docs/sk`. `qgisMinimumVersion=3.34` (the tested version),
     no `qgisMaximumVersion` until a test in QGIS 4. Icon as SVG (no binary files). Real cadastral files are not in
     the repository; test files reproduce their syntax with invented coordinates.
+13. **Authors, funding, copyright (30 November 2026).** Affiliation "Department of Forest Resource Planning and
+    Informatics, Faculty of Forestry, Technical University in Zvolen" for all authors except Tomáš Minich (no
+    affiliation); ORCID of Daniel Čurila added. Author order kept. Funding: project APVV-23-0289, as in the other
+    repositories. Copyright held by the authors. Co-authors' contribution described as in `sjtsk`.

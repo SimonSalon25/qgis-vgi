@@ -1,0 +1,2 @@
+# VGI test files keep their exact bytes (CRLF, cp852/cp1250 bytes, double-encoded UTF-8)
+tests/data/*.vgi -text

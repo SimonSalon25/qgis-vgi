@@ -13,4 +13,9 @@ First version.
   rings, splitting of self-touching rings, merging of parcel parts, zero-area objects.
 - Optional layer of numbered boundary points (B, C, T, Z).
 - GEOS validity check of areas with the reason in field `note`; report `vgi_report.txt` for every export.
-- Tests: 29 core tests (Python 3.10-3.13, Linux and Windows in CI), a headless QGIS test, 32 mutations.
+- Tests: 29 core tests (Python 3.10-3.13, Linux and Windows in CI), a headless QGIS test, 33 mutations.
+- QGIS 4: `qgisMaximumVersion=4.99`. Tested on Windows in QGIS 3.44.12 and 4.4.0 (real files of territory
+  809519, all 18 formats). This test found and fixed: the DXF export failed in QGIS 4 (parameter
+  `EXPORT_LINES_WITH_ZERO_WIDTH` has no default value there); GeoJSON Seq files got the extension
+  "geojsonl geojsons json" in QGIS 4.4; colliding texts were dropped by the label engine in the map and in the DXF
+  (634 of 7,029 texts), in every QGIS version.

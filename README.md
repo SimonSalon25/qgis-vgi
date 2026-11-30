@@ -1,5 +1,8 @@
 # Slovak Cadastre VGI Converter (QGIS plugin)
 
+[![DOI](https://zenodo.org/badge/1477902527.svg)](https://doi.org/10.5281/zenodo.24693986)
+[![tests](https://github.com/SimonSalon25/qgis-vgi/actions/workflows/tests.yml/badge.svg)](https://github.com/SimonSalon25/qgis-vgi/actions/workflows/tests.yml)
+
 A QGIS plugin (Processing provider) that converts **VGI** files of the Slovak cadastre - the exchange format of
 the vector cadastral map (KOKEŠ system) - to **every vector format QGIS can write**, several at once, or loads them
 into the project.

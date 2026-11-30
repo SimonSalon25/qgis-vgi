@@ -335,7 +335,9 @@ class ExportVgiAlgorithm(QgsProcessingAlgorithm):
             context.temporaryLayerStore().addMapLayer(ql)
             dxf_layers.append({"layer": ql.id(), "attributeIndex": idx})
         params = {"LAYERS": dxf_layers, "SYMBOLOGY_MODE": 1, "SYMBOLOGY_SCALE": 1000, "ENCODING": DXF_ENCODING,
-                  "CRS": crs, "USE_LAYER_TITLE": False, "FORCE_2D": False, "MTEXT": False, "OUTPUT": path}
+                  "CRS": crs, "USE_LAYER_TITLE": False, "FORCE_2D": False, "MTEXT": False,
+                  # the parameter has no default value; QGIS 4 rejects the call when it is missing
+                  "EXPORT_LINES_WITH_ZERO_WIDTH": False, "OUTPUT": path}
         try:
             processing.run("native:dxfexport", params, context=context, feedback=feedback,
                            is_child_algorithm=True)

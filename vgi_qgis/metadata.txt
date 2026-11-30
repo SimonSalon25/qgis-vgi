@@ -1,6 +1,7 @@
 [general]
 name=Slovak Cadastre VGI Converter
 qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
 description=Converts VGI files of the Slovak cadastre (KOKEŠ exchange format: KN, UO, BPEJ) to any vector format QGIS can write - GeoPackage, Shapefile, GeoJSON, FlatGeobuf, DXF, KML, GML, CSV, File Geodatabase and more, several at once.
 about=VGI is the exchange format of the vector cadastral map of Slovakia (KOKEŠ system). Cadastral data are delivered in it, but QGIS/GDAL cannot read it. This plugin converts VGI files to one or more vector formats at once (every format GDAL can write in your QGIS) or loads them into the project: areas (parcels of registers C and E, soil units BPEJ) with parcel number and graphical area, lines of all VGI layers with the line key, symbols, texts (parcel numbers, place names) with height and angle, and optionally boundary points with point numbers. Coordinates in EPSG:5514 or 5513. It handles mixed and double-encoded texts (cp852 / cp1250 / UTF-8), values with spaces, multi-part parcels, holes, self-touching rings and parcel-number leaders; areas are checked with GEOS and every run writes a report. Checked on complete KN, UO and BPEJ exports of one cadastral territory: KN parcels of both map qualities and UO parcels add up to the same 2,561.16 ha without overlaps. DXF keeps VGI layers as DXF layers and texts as TEXT entities. Pure Python, no extra dependencies. Developed with an AI assistant under the direction of the authors; method, tests and AI disclosure in the repository. (Slovensky: prevod VGI katastra SR do vektorových formátov.)
 version=0.1.0
@@ -15,4 +16,4 @@ icon=icon.svg
 experimental=True
 deprecated=False
 hasProcessingProvider=yes
-changelog=0.1.0 first version: VGI to every writable vector format (several at once), DXF with VGI layers, loading into the project with styles and labels, numbered boundary points, GEOS validity check, report.
+changelog=0.1.0 first version: VGI to every writable vector format (several at once), DXF with VGI layers, loading into the project with styles and labels, numbered boundary points, GEOS validity check, report. Tested in QGIS 3.34.4 (Linux), 3.44.12 and 4.4.0 (Windows).

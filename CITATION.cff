@@ -36,4 +36,5 @@ authors:
   - family-names: "Čurila"
     given-names: "Daniel"
     affiliation: "Department of Forest Resource Planning and Informatics, Faculty of Forestry, Technical University in Zvolen"
+    orcid: "https://orcid.org/0009-0005-9275-7418"
 keywords: [VGI, KOKEŠ, cadastre, Slovakia, QGIS, GDAL, S-JTSK, parcel, conversion]

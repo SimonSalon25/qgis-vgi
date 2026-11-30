@@ -128,6 +128,10 @@ analysis of real exports comes from the author's application *VGI_SPI_Kataster*.
 under the direction of the authors: see [AI_DISCLOSURE.md](AI_DISCLOSURE.md) and the decision log
 [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md). Slovak user guide: [docs/sk/README.sk.md](docs/sk/README.sk.md).
 
+## Funding
+
+Developed within the project **APVV-23-0289** *Increasing the operational reliability of linear power structures by using data from remote sensing*, supported by the Slovak Research and Development Agency (APVV).
+
 ## Licence
 
-GPL-2.0-or-later (as required by the QGIS plugin repository).
+Copyright (C) 2026 the authors listed above. GPL-2.0-or-later (as required by the QGIS plugin repository); full text in [LICENSE](LICENSE).

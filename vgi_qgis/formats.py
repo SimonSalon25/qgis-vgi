@@ -78,7 +78,10 @@ def _extension(driver, globs):
         ok = QgsVectorFileWriter.driverMetadata(driver, md)
     except (AttributeError, TypeError):  # older API -> extension from the filter
         return fallback
-    return md.ext if ok and md.ext else fallback
+    if ok and md.ext:
+        # QGIS 4.4 gives several extensions for some drivers (GeoJSONSeq: "geojsonl geojsons json")
+        return md.ext.split()[0].lstrip(".")
+    return fallback
 
 
 def find_format(value, fmts):

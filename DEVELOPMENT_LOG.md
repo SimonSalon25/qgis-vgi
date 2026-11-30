@@ -58,3 +58,18 @@ assistant that the checks caught; they are kept as material for the paper on AI-
     Informatics, Faculty of Forestry, Technical University in Zvolen" for all authors except Tomáš Minich (no
     affiliation); ORCID of Daniel Čurila added. Author order kept. Funding: project APVV-23-0289, as in the other
     repositories. Copyright held by the authors. Co-authors' contribution described as in `sjtsk`.
+14. **Test in QGIS 3.44.12 and 4.4.0 on Windows (30 November 2026).** Run by the AI assistant on the author's
+    computer (computer use of the Claude app) with the real files of territory 809519. QGIS 4 lists the plugin as
+    incompatible without `qgisMaximumVersion` → `4.99` (plugins.qgis.org decides QGIS 4 compatibility by this
+    field only). Three faults found that the headless QGIS 3.34 test did not show:
+    - DXF failed in QGIS 4: `native:dxfexport` has a boolean `EXPORT_LINES_WITH_ZERO_WIDTH` without a default
+      value, and QGIS 4 refuses the call when it is missing. Fixed by passing `False`. QGIS 3.34 accepts the call
+      either way, so no mutation can catch it here; it is covered by the QGIS 4 test only.
+    - GeoJSON Seq: QGIS 4.4 reports three extensions ("geojsonl geojsons json"); the file name got all three.
+      The first one is used now.
+    - *AI mistake:* the text labels did not allow overlaps, so the label engine dropped colliding texts in the map
+      and in the DXF: 634 of 7,029 texts (KLADPAR 5,187 of 5,744) in every QGIS version. The earlier DXF test
+      had only 8 texts that did not collide. Now all texts are drawn (as in KOKEŠ); new smoke-test check with two
+      texts on one spot and a mutation that removes the fix (caught).
+    After the fixes: identical counts and areas in 3.44.12 and 4.4.0, all 18 formats written and read back with
+    30,881 objects each (GPX without areas), DXF with all 7,029 texts.

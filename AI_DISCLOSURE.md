@@ -21,8 +21,8 @@ is itself one of the results we want to share (see the planned paper on AI-assis
 - made the decisions recorded in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) (e.g. a separate repository, English
   user interface, the list of authors);
 - did not review the code line by line. He reviewed its behaviour through the test descriptions, the reports and
-  the rendered maps of his own data. **[Before release: add whether he ran the plugin in QGIS on his own computer
-  (Windows) and with which version.]**
+  the rendered maps of his own data. On 30 November 2026 he had the AI assistant run the test in QGIS 3.44.12 and
+  4.4.0 on his own computer (Windows), under his supervision.
 
 **Co-author (human), Tomáš Minich:** wrote the original VGI reader and the assembly of polygons from edges
 (cancellation of edges drawn there and back, nesting of rings), which the plugin keeps.
@@ -36,12 +36,15 @@ then solved with the AI assistant.
 - extended the reader and wrote the plugin, the tests, the mutation check and the documentation;
 - ran the plugin on the author's real files in a headless QGIS 3.34 (Linux), compared areas, overlaps and the
   position of parcel numbers, and rendered maps for a visual check;
+- ran the plugin in QGIS 3.44.12 and 4.4.0 on the author's computer (Windows), through the desktop computer-use
+  function of the Claude app, while the author watched: installation, loading, export to all formats and read-back
+  in the QGIS Python console;
 - proposed options for decisions; the author chose.
 
 ## How AI output was checked
 
 Nothing is accepted because the AI says it works. Every change carries an entry in the decision log, a test, and
-a **mutation check**: the fix is deliberately broken and the tests must fail (32 mutations, all caught; the tool
+a **mutation check**: the fix is deliberately broken and the tests must fail (33 mutations, all caught; the tool
 first checks that the unmodified suites pass). The plugin was run on complete real exports and every output file
 was read back. Mistakes of the AI caught by this process are listed in the decision log; they are part of the
 material for the paper. Among them: a DXF output that was silently empty while a weak test passed, a test whose

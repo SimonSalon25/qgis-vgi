@@ -220,6 +220,23 @@ try:
     except Exception as e:  # QgsProcessingException
         check("already exists" in str(e), "existing output reported")
 
+    # 4b) two texts on the same spot: both must reach the DXF (the label engine must not drop one)
+    tdir = os.path.join(out, "overlap")
+    os.makedirs(tdir)
+    tvgi = os.path.join(tdir, "KN999998_1_1.vgi")
+    with open(tvgi, "w", encoding="ascii", newline="\r\n") as fh:
+        fh.write("&V KN999998 YX CM 0 0 4\n&R 436000 1143000 436100 1143100 1000\n&B MIERKA=1000\n"
+                 "&O KLADPAR 1\n&A PARCIS=1.000\n&L P 436000.00 1143000.00 K=1\n   L 436100.00 1143000.00\n"
+                 "   L 436100.00 1143100.00\n   L 436000.00 1143100.00\n   L 436000.00 1143000.00\n"
+                 "&T 436050.00 1143050.00 '111' D=5 F=1 H=1.6 K=1\n&T 436050.00 1143050.00 '222' D=5 F=1 H=1.6 K=1\n")
+    res = processing.run("vgi:export_vgi", {"INPUT": [tvgi], "FORMAT_DRIVERS": "DXF", "LOAD": False,
+                                            "OUTPUT": os.path.join(tdir, "out")},
+                         context=QgsProcessingContext(), feedback=Feedback())
+    with open(res["FILES"].split(";")[0], "rb") as fh:
+        raw = fh.read()
+    check(raw.count(b"\nTEXT\n") == 2 and b"\n111\n" in raw and b"\n222\n" in raw,
+          "DXF: both overlapping texts written (%d TEXT)" % raw.count(b"\nTEXT\n"))
+
     # 5) optional real data: QGIS_VGI_REAL=<folder with VGI files>
     real = os.environ.get("QGIS_VGI_REAL")
     if real:

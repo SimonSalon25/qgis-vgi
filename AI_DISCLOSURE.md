@@ -28,8 +28,9 @@ is itself one of the results we want to share (see the planned paper on AI-assis
 (cancellation of edges drawn there and back, nesting of rings), which the plugin keeps.
 
 **Co-authors (humans):** Milan Koreň, František Chudý, Julián Tomaštík, Miroslav Kardoš, Kristián Bene, Daniel Tunák
-and Daniel Čurila (Department of Forest Resource Planning and Informatics, Faculty of Forestry, Technical University in Zvolen).
-**[Before release: describe their contribution to this plugin.]**
+and Daniel Čurila (Department of Forest Resource Planning and Informatics, Faculty of Forestry, Technical University in Zvolen)
+work in GIS and forest mapping. In consultations with them the practical problems were identified that this work
+then solved with the AI assistant.
 
 **AI assistant:**
 - extended the reader and wrote the plugin, the tests, the mutation check and the documentation;

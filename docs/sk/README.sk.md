@@ -6,7 +6,7 @@ načíta do projektu. Rozhranie pluginu je po anglicky, technický popis formát
 
 ## Inštalácia
 
-QGIS 3.34 alebo novší. *Zásuvné moduly → Spravovať a inštalovať zásuvné moduly → Inštalovať zo ZIP*. Potom
+QGIS 3.34 alebo novší vrátane QGIS 4 (testované v 3.34.4 na Linuxe, v 3.44.12 a 4.4.0 na Windows). *Zásuvné moduly → Spravovať a inštalovať zásuvné moduly → Inštalovať zo ZIP*. Potom
 *Vektor → Slovak Cadastre VGI Converter* alebo panel nástrojov Processing.
 
 ## Nástroje

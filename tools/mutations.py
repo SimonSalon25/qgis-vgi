@@ -82,6 +82,8 @@ QGIS_MUTATIONS = [
      "        if existing and not overwrite:", "        if False:"),
     ("QGIS: text labels without rotation", Q + "styles.py",
      "    props.setProperty(_P_ROT,", "    (lambda *a: None)(_P_ROT,"),
+    ("QGIS: colliding texts dropped by the label engine", Q + "styles.py",
+     "    placement.setOverlapHandling(_OVERLAP)", "    pass"),
 ]
 
 args = sys.argv[1:]

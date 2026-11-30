@@ -3,6 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "Slovak Cadastre VGI Converter: a QGIS plugin converting Slovak cadastral VGI files to vector formats"
 version: 0.1.0
 date-released: 2026-11-30
+doi: 10.5281/zenodo.24693986
 license: GPL-2.0-or-later
 repository-code: "https://github.com/SimonSalon25/qgis-vgi"
 authors:

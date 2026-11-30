@@ -45,11 +45,14 @@ The KN parcels of both map qualities add up to 887.87 + 1,673.29 = 2,561.16 ha w
 as the E parcels and the BPEJ units. Parcel numbers outside their own parcel belong almost only to small parcels
 (< 100 m²) whose number stands next to them with an arrow symbol. The 3 invalid BPEJ units have crossing edges
 in the source. Converting the five files to all 16 formats available in QGIS 3.34 takes about 30 s.
+The same five files in QGIS 3.44.12 and 4.4.0 on Windows (30 November 2026): identical counts and areas; all
+18 formats offered there written and read back with all 30,881 objects (GPX without areas), DXF with all 7,029
+texts.
 Details: [docs/VGI_FORMAT.md](docs/VGI_FORMAT.md).
 
 ## Install and use
 
-QGIS 3.34 or newer (tested with 3.34.4). *Plugins → Manage and Install Plugins → Install from ZIP*, then
+QGIS 3.34 or newer, including QGIS 4 (tested with 3.34.4 on Linux, 3.44.12 and 4.4.0 on Windows). *Plugins → Manage and Install Plugins → Install from ZIP*, then
 *Vector → Slovak Cadastre VGI Converter* or the Processing toolbox.
 
 ```python
@@ -114,7 +117,7 @@ python tools/mutations.py --qgis python3.12                        # each delibe
 python tools/build.py dist                                         # plugin ZIP for plugins.qgis.org
 ```
 
-32 mutations (26 core, 6 QGIS) are all caught; the tool first checks that the unmodified suites pass. GitHub
+33 mutations (26 core, 7 QGIS) are all caught; the tool first checks that the unmodified suites pass. GitHub
 Actions run the core tests on Linux and Windows with Python 3.10 and 3.13, flake8, Bandit (as the security scan
 of plugins.qgis.org) and the core mutations. Test files in `tests/data` reproduce the syntax of real exports with
 invented coordinates; real cadastral files are not part of the repository.
